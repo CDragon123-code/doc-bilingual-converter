@@ -19,11 +19,24 @@ pip install python-pptx python-docx openpyxl olefile
 pip install PyMuPDF  # optional, for PDF support
 ```
 
-### 2. Install the Skill (for AI use in Trae IDE)
+### 2. Install the Skill (for AI coding assistants)
 
-Copy the `doc-bilingual-converter/` folder to your project's:
+This skill is compatible with multiple AI coding tools:
+
+**OpenClaw** — copy to `skills/` in your workspace:
+```
+<workspace>/skills/doc-bilingual-converter/
+```
+
+**Claude Code / Trae IDE** — copy to `.trae/skills/` or `.claude/skills/`:
 ```
 <your_project>/.trae/skills/doc-bilingual-converter/
+<your_project>/.claude/skills/doc-bilingual-converter/
+```
+
+**Codex CLI** — copy to `skills/` in your Codex home:
+```
+~/.codex/skills/doc-bilingual-converter/
 ```
 
 ### 3. Test with CLI (human use)
@@ -39,11 +52,12 @@ python doc_converter.py input.pptx --source en --target zh --font "微软雅黑"
 python doc_converter.py input.pptx --extract-only --source zh > texts.json
 ```
 
-### 4. Test with AI (in Trae IDE)
+### 4. Test with AI
 
-Open a project containing the `.trae/skills/` folder, then ask:
+Once installed as a skill, just ask your AI coding assistant:
 - "翻译这个PPT成英文" (translate PPT to English)
 - "translate this document to Chinese"
+- "把这个PDF翻译成中文"
 
 The AI will auto-activate the skill.
 

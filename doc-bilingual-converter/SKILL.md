@@ -157,8 +157,8 @@ export LLM_API_URL="https://api.openai.com/v1/chat/completions"  # optional
 
 ### File Structure
 ```
-.trae/skills/doc-bilingual-converter/
-├── SKILL.md          # This file - skill description and workflow
+doc-bilingual-converter/
+├── SKILL.md          # Skill description and workflow (OpenClaw / Claude Code / Trae compatible)
 └── doc_converter.py  # Core library + CLI entry point
 ```
 
