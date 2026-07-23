@@ -1,90 +1,110 @@
-# Document Bilingual Converter - Project Archive
+# 文档双语转换工具 | Document Bilingual Converter
 
-## Contents
+> PPT / Word / PDF 中英文双向翻译，完整保留原始排版、格式和内嵌对象。  
+> Bidirectional Chinese ↔ English translation for PPT / Word / PDF with full layout preservation.
+
+---
+
+## 📁 目录 | Contents
 
 ```
 doc-bilingual-converter/
-├── SKILL.md          # Skill description and AI workflow
-└── doc_converter.py  # Core library + CLI entry point
+├── SKILL.md          # 技能说明与AI工作流 | Skill description and AI workflow
+└── doc_converter.py  # 核心库 + 命令行入口 | Core library + CLI entry point
 
-test_files/           # Place your test documents here
+test_files/           # 放置测试文件 | Place test documents here
 ```
 
-## Setup on Another Computer
+---
 
-### 1. Install Python Dependencies
+## ✨ 功能 | Features
+
+| 功能 | Feature |
+|------|---------|
+| 中英文双向翻译 | Bidirectional: Chinese ↔ English (zh↔en) |
+| 完整保留排版 | Layout Preservation: formatting, fonts, colors, positions |
+| 内嵌对象处理 | Embedded Objects: OLE tables, EMF preview images |
+| LLM 驱动翻译 | LLM Translation: no hardcoded glossary |
+| 多格式支持 | Supported Formats: PPT (.pptx), Word (.docx), PDF (.pdf) |
+
+---
+
+## 🔧 环境配置 | Setup
+
+### 1. 安装 Python 依赖 | Install Python Dependencies
 
 ```bash
 pip install python-pptx python-docx openpyxl olefile
-pip install PyMuPDF  # optional, for PDF support
+pip install PyMuPDF  # 可选 | optional, 用于PDF支持
 ```
 
-### 2. Install the Skill (for AI coding assistants)
+### 2. 安装为 AI 技能 | Install as AI Skill
 
-This skill is compatible with multiple AI coding tools:
+本技能兼容多个 AI 编程工具：
 
-**OpenClaw** — copy to `skills/` in your workspace:
+**OpenClaw** — 复制到 workspace 的 `skills/` 目录：
 ```
 <workspace>/skills/doc-bilingual-converter/
 ```
 
-**Claude Code / Trae IDE** — copy to `.trae/skills/` or `.claude/skills/`:
+**Claude Code / Trae IDE** — 复制到 `.trae/skills/` 或 `.claude/skills/`：
 ```
 <your_project>/.trae/skills/doc-bilingual-converter/
 <your_project>/.claude/skills/doc-bilingual-converter/
 ```
 
-**Codex CLI** — copy to `skills/` in your Codex home:
+**Codex CLI** — 复制到 Codex 配置目录的 `skills/`：
 ```
 ~/.codex/skills/doc-bilingual-converter/
 ```
 
-### 3. Test with CLI (human use)
+---
+
+## 🚀 使用方式 | Usage
+
+### 命令行 | CLI
 
 ```bash
-# Chinese -> English
+# 中文 → 英文 | Chinese → English
 python doc_converter.py input.pptx --source zh --target en --font "Times New Roman"
 
-# English -> Chinese
+# 英文 → 中文 | English → Chinese
 python doc_converter.py input.pptx --source en --target zh --font "微软雅黑"
 
-# Extract texts only (for review)
+# 仅提取文本（用于审阅）| Extract texts only
 python doc_converter.py input.pptx --extract-only --source zh > texts.json
 ```
 
-### 4. Test with AI
+### AI 对话 | AI Prompt
 
-Once installed as a skill, just ask your AI coding assistant:
-- "翻译这个PPT成英文" (translate PPT to English)
+安装为技能后，直接用自然语言对话：
+
+- "翻译这个PPT成英文"
 - "translate this document to Chinese"
-- "把这个PDF翻译成中文"
+- "把这个PDF翻译成中文，保留排版"
 
-The AI will auto-activate the skill.
+AI 会自动激活该技能。
 
-## Features
+---
 
-- **Bidirectional**: Chinese ↔ English (zh↔en)
-- **Layout Preservation**: Keeps original formatting, fonts, colors, positions
-- **Embedded Objects**: Handles OLE tables, EMF preview images
-- **LLM Translation**: No hardcoded glossary - AI translates all text
-- **Supported Formats**: PPT (.pptx), Word (.docx), PDF (.pdf)
-
-## CLI Options
+## 📋 CLI 参数 | CLI Options
 
 ```
 python doc_converter.py <input> [options]
 
 Options:
-  -o, --output PATH       Output file path
-  --source LANG           Source language (zh/en, default: zh)
-  --target LANG           Target language (zh/en, default: en)
-  --font "Font Name"      Apply font to translated text
-  --start-slide N         PPT: start slide for font (default: 1)
-  --translations FILE     JSON file with {source: target} translations
-  --extract-only          Only extract texts and print as JSON
+  -o, --output PATH       输出文件路径 | Output file path
+  --source LANG           源语言 zh/en（默认 zh）
+  --target LANG           目标语言 zh/en（默认 en）
+  --font "字体名"          翻译后应用的字体
+  --start-slide N         PPT: 字体应用起始页（默认 1）
+  --translations FILE     JSON 翻译映射文件
+  --extract-only          仅提取文本，输出 JSON
 ```
 
-## Environment Variables (CLI auto-translate mode)
+---
+
+## 🌐 环境变量（CLI 自动翻译模式）| Environment Variables
 
 ```bash
 set LLM_API_KEY=***
